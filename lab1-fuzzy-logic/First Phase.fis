@@ -1,0 +1,61 @@
+[System]
+Name='First Phase'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=1
+NumRules=14
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Battery_charge'
+Range=[0 1]
+NumMFs=3
+MF1='Low':'gaussmf',[0.06 0.15]
+MF2='Moderate':'gaussmf',[0.1 0.5]
+MF3='High':'gaussmf',[0.07 0.9]
+
+
+[Input2]
+Name='Combustion_Engine_Temp'
+Range=[0 100]
+NumMFs=3
+MF1='Low':'trimf',[-2 20 60]
+MF2='Moderate':'trimf',[40 60 75]
+MF3='High':'trimf',[70 85 95]
+
+[Input3]
+Name='Fuel_Indication'
+Range=[0 1]
+NumMFs=3
+MF1='Low':'trimf',[0 0.01 0.1]
+MF2='Moderate':'trapmf',[0.05 0.3 0.5 0.7]
+MF3='High':'trimf',[0.65 0.8 1]
+
+[Output1]
+Name='ICE_onORoff'
+Range=[0 100]
+NumMFs=3
+MF1='ICE_Only':'trimf',[0 10 25]
+MF2='Hybrid':'gaussmf',[15 50]
+MF3='Electric_Only':'trimf',[75 85 100]
+
+[Rules]
+1 1 3, 1 (1) : 1
+1 1 2, 1 (1) : 1
+1 1 1, 2 (1) : 1
+2 1 1, 2 (1) : 1
+2 2 1, 2 (1) : 1
+3 2 1, 3 (1) : 1
+3 3 1, 3 (1) : 1
+3 3 2, 3 (1) : 1
+3 3 3, 2 (1) : 1
+3 2 3, 2 (1) : 1
+1 1 3, 1 (1) : 2
+3 3 1, 3 (1) : 2
+1 -3 -1, 1 (1) : 1
+1 -3 3, 1 (1) : 1

@@ -1,0 +1,99 @@
+[System]
+Name='Second Phase'
+Type='mamdani'
+Version=2.0
+NumInputs=4
+NumOutputs=1
+NumRules=40
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Slope'
+Range=[-10 10]
+NumMFs=4
+MF1='negative_slope':'trapmf',[-16.7 -10 -3 -1]
+MF2='small_slope':'trimf',[-1.45892222222222 0.0387777777777787 1.52977777777778]
+MF3='moderate':'gaussmf',[2.63 6.89365079365079]
+MF4='extreme':'trapmf',[2.26798941798941 10.2179894179894 12.2179894179894 20.3179894179894]
+
+[Input2]
+Name='Acceleration'
+Range=[-2.94 9.85]
+NumMFs=5
+MF1='Deceleration':'trapmf',[-10 -2.94 -0.98 -0.1]
+MF2='Neither':'trimf',[-1 0 1]
+MF3='Slight':'trimf',[0.5616 1 2.4]
+MF4='Moderate':'trimf',[2.04547619047619 2.69547619047619 4.69547619047619]
+MF5='high':'trimf',[3.25 7 10]
+
+[Input3]
+Name='Battery_charge'
+Range=[0 1]
+NumMFs=3
+MF1='Low':'gaussmf',[0.06 0.15]
+MF2='Moderate':'gaussmf',[0.1 0.5]
+MF3='High':'gaussmf',[0.07 0.9]
+
+[Input4]
+Name='ICE_onORoff'
+Range=[0 100]
+NumMFs=3
+MF1='ICE_Only':'trimf',[0 10 25]
+MF2='Hybrid':'gaussmf',[15 50]
+MF3='Electric_Only':'trimf',[75 85 100]
+
+[Output1]
+Name='ICE_Torque'
+Range=[0 100]
+NumMFs=5
+MF1='V_Low':'trimf',[0 5 10]
+MF2='Low':'trapmf',[5 15.2 19.8 34.6]
+MF3='Moderate':'trapmf',[25 35 45 60]
+MF4='High':'trapmf',[55 60 70 85]
+MF5='V_High':'trimf',[80 90 100]
+
+[Rules]
+4 5 -3 1, 4 (1) : 1
+4 4 -3 1, 4 (1) : 1
+4 3 -3 1, 5 (1) : 1
+4 2 -3 1, 5 (1) : 1
+4 1 -3 1, 5 (1) : 1
+3 5 -3 2, 3 (1) : 1
+3 4 -3 2, 3 (1) : 1
+3 3 -3 1, 4 (1) : 1
+3 2 -3 1, 4 (1) : 1
+3 1 -3 1, 4 (1) : 1
+2 5 -3 2, 2 (1) : 1
+2 4 -3 2, 2 (1) : 1
+2 3 -3 2, 3 (1) : 1
+2 2 -3 2, 3 (1) : 1
+2 1 -3 2, 3 (1) : 1
+1 5 -3 3, 1 (1) : 1
+1 4 -3 3, 1 (1) : 1
+1 3 -3 3, 1 (1) : 1
+1 2 -3 2, 2 (1) : 1
+1 1 -3 2, 2 (1) : 1
+4 5 -1 2, 3 (1) : 1
+4 4 -1 2, 3 (1) : 1
+4 3 -1 2, 3 (1) : 1
+4 2 -1 1, 4 (1) : 1
+4 1 -1 1, 4 (1) : 1
+3 5 -1 2, 3 (1) : 1
+3 4 -1 2, 3 (1) : 1
+3 3 -1 2, 3 (1) : 1
+3 2 -1 1, 4 (1) : 1
+3 1 -1 1, 4 (1) : 1
+2 5 -1 2, 2 (1) : 1
+2 4 -1 2, 2 (1) : 1
+2 3 -1 2, 3 (1) : 1
+2 2 -1 2, 3 (1) : 1
+2 1 -1 2, 3 (1) : 1
+1 5 -1 3, 1 (1) : 1
+1 4 -1 2, 2 (1) : 1
+1 2 -1 2, 2 (1) : 1
+1 1 -1 2, 2 (1) : 1
+1 1 3 3, 1 (1) : 2
